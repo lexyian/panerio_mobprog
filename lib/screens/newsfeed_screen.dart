@@ -1,7 +1,7 @@
+
 import 'package:flutter/material.dart';
 import '../widgets/newsfeed_card.dart';
 import '../widgets/shared_post_card.dart';
-import '../widgets/video_post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -13,7 +13,6 @@ class NewsfeedScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.only(top: 8, bottom: 20),
         children: const [
-          VideoPostCard(),
           SharedPostCard(),
           NewsfeedCard(
             name: 'Lex Panerio',

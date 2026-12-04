@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../constant.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,18 +17,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<String> appBarTitles = [
     'facebook',
-    'Friends',
     'Notifications',
-    'Messages',
-    'Menu',
+    'Profile',
   ];
 
   late final List<Widget> pages = [
     const NewsfeedScreen(),
-    const Center(child: Text('Friends')),
     const NotificationScreen(),
-    const Center(child: Text('Messages')),
-    const Center(child: Text('Menu')),
+    const ProfileScreen(),
   ];
 
   @override
@@ -79,20 +76,12 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.people_alt_outlined),
-            label: 'Friends',
-          ),
-          BottomNavigationBarItem(
             icon: Icon(Icons.notifications_none_rounded),
             label: 'Notifications',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.chat_bubble_outline_rounded),
-            label: 'Messages',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu_rounded),
-            label: 'Menu',
+            icon: Icon(Icons.person_outline_rounded),
+            label: 'Profile',
           ),
         ],
       ),
