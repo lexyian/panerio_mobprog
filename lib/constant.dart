@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 const Color fbPrimary = Color(0xFF1877F2);
