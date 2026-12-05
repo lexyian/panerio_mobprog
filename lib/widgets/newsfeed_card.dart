@@ -1,5 +1,7 @@
+
 import 'package:flutter/material.dart';
 import '../constant.dart';
+import 'custom_info.dart';
 
 class NewsfeedCard extends StatefulWidget {
   final String name;
@@ -23,7 +25,7 @@ class NewsfeedCard extends StatefulWidget {
 
 class _NewsfeedCardState extends State<NewsfeedCard> {
   bool isLiked = false;
-  int likeCount = 24;
+  int likeCount = 10;
 
   void toggleLike() {
     setState(() {
@@ -53,16 +55,15 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ListTile(
-            leading: CircleAvatar(
-              backgroundImage: AssetImage(widget.profileImage),
-            ),
-            title: Text(
-              widget.name,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            subtitle: Text(widget.time),
-            trailing: const Icon(Icons.more_horiz),
+          CustomInfo(
+            name: widget.name,
+            post: widget.caption,
+            description: widget.time,
+            avatarImage: widget.profileImage,
+            date: widget.time,
+            numOfLikes: likeCount,
+            atProfiles: true,
+            imageUrl: widget.postImage,
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -76,7 +77,9 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             errorBuilder: (context, error, stackTrace) {
               return const Padding(
                 padding: EdgeInsets.all(20),
-                child: Text('Image could not be loaded. Check the asset filename.'),
+                child: Text(
+                  'Image could not be loaded. Check the asset filename.',
+                ),
               );
             },
           ),
@@ -87,7 +90,11 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             ),
             child: Row(
               children: [
-                const Icon(Icons.thumb_up, color: fbPrimary, size: 17),
+                const Icon(
+                  Icons.thumb_up,
+                  color: fbPrimary,
+                  size: 17,
+                ),
                 const SizedBox(width: 5),
                 Text('$likeCount'),
                 const Spacer(),
@@ -102,7 +109,9 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                 child: TextButton.icon(
                   onPressed: toggleLike,
                   icon: Icon(
-                    isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
+                    isLiked
+                        ? Icons.thumb_up
+                        : Icons.thumb_up_outlined,
                     color: isLiked ? fbPrimary : fbLightPrimary,
                   ),
                   label: Text(

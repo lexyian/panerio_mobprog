@@ -43,16 +43,6 @@ class _HomeScreenState extends State<HomeScreen> {
             fontFamily: 'Roboto',
           ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.search, color: fbDarkPrimary),
-          ),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.message, color: fbDarkPrimary),
-          ),
-        ],
       ),
       body: IndexedStack(
         index: selectedIndex,

@@ -1,7 +1,5 @@
-
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
-import 'constant.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,7 +12,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Your App Name',
+      title: 'panerio_mobprog',
       theme: ThemeData(
         useMaterial3: true,
         fontFamily: 'Roboto',
